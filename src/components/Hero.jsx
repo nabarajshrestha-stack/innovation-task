@@ -10,12 +10,33 @@ export default function Hero() {
 
         <p>
           We design and build fast, clean websites that are easy for your
-          customers to use.
+          customers to use. Explore quality products with clear prices, real
+          ratings and complete details before you buy.
         </p>
 
-        <Link to="/#contact" className="btn">
-          Get in Touch
-        </Link>
+        <div className="hero-actions">
+          <Link to="/#contact" className="btn">
+            Get in Touch
+          </Link>
+          <Link to="/#products" className="btn btn-outline">
+            Browse Products
+          </Link>
+        </div>
+
+        <div className="hero-stats">
+          <div>
+            <strong>12+</strong>
+            <span>Featured products</span>
+          </div>
+          <div>
+            <strong>4.5★</strong>
+            <span>Average rating</span>
+          </div>
+          <div>
+            <strong>24/7</strong>
+            <span>Customer support</span>
+          </div>
+        </div>
       </div>
     </section>
   )

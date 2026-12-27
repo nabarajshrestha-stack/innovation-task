@@ -1,61 +1,82 @@
-/* Header */
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
   background-color: white;
+  border-bottom: 1px solid lightgray;
 }
 
 .header .row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 72px;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  min-height: 72px;
+  padding-top: 12px;
+  padding-bottom: 12px;
 }
 
 .logo {
   font-size: 18px;
   font-weight: bold;
+  white-space: nowrap;
 }
 
 .nav {
   display: flex;
-  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
   color: gray;
   font-size: 15px;
+}
+
+.nav a {
+  padding: 4px 0;
+  white-space: nowrap;
 }
 
 .nav a:hover {
   color: blue;
 }
 
-/* Hero section */
 .hero {
-  padding: 80px 0 72px;
+  padding-top: 80px;
+  padding-bottom: 72px;
   text-align: center;
 }
 
 .tag {
   display: inline-block;
-  padding: 4px 12px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 12px;
+  padding-right: 12px;
   margin-bottom: 20px;
   border-radius: 20px;
-  background-color: #f6f7f9;
+  background-color: whitesmoke;
   color: gray;
   font-size: 13px;
 }
 
 .hero h1 {
   max-width: 600px;
-  margin: 0 auto 18px auto;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 18px;
   font-size: 44px;
   line-height: 1.2;
 }
 
 .hero p {
   max-width: 520px;
-  margin: 0 auto 28px auto;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 28px;
   color: gray;
 }
 
-/* Buttons */
 .btn {
   display: inline-block;
   padding: 12px 22px;
@@ -72,21 +93,21 @@
   background-color: darkblue;
 }
 
-/* Sections */
 .section {
-  padding: 64px 0 88px;
+  padding-top: 64px;
+  padding-bottom: 88px;
 }
 
 .card {
   max-width: 560px;
-  margin: 0 auto;
+  margin-left: auto;
+  margin-right: auto;
   padding: 36px;
   border: 1px solid lightgray;
   border-radius: 16px;
   background-color: white;
 }
 
-/* Section headings */
 .heading {
   margin-bottom: 28px;
   text-align: center;
@@ -109,7 +130,6 @@
   color: gray;
 }
 
-/* About section */
 .about {
   display: flex;
   align-items: center;
@@ -135,7 +155,6 @@
   border-radius: 16px;
 }
 
-/* Contact form */
 .form {
   display: flex;
   flex-direction: column;
@@ -158,7 +177,7 @@
   padding: 11px 12px;
   border: 1px solid lightgray;
   border-radius: 10px;
-  background-color: #f6f7f9;
+  background-color: whitesmoke;
 }
 
 .field textarea {
@@ -181,13 +200,13 @@
 
 .success .btn {
   border: 1px solid lightgray;
-  background-color: #f6f7f9;
+  background-color: whitesmoke;
   color: black;
 }
 
-/* Footer */
 .footer {
-  padding: 28px 0;
+  padding-top: 28px;
+  padding-bottom: 28px;
   border-top: 1px solid lightgray;
   color: gray;
   font-size: 14px;
@@ -195,9 +214,10 @@
 
 .footer .row {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 12px;
+  text-align: center;
 }
 
 .links {
@@ -207,4 +227,114 @@
 
 .links a:hover {
   color: blue;
+}
+
+@media (max-width: 720px) {
+  .header .row {
+    gap: 10px;
+  }
+
+  .nav {
+    width: 100%;
+    gap: 8px 14px;
+    font-size: 14px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .about {
+    flex-direction: column;
+  }
+
+  .photo {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.btn-outline {
+  border: 1px solid blue;
+  background-color: white;
+  color: blue;
+}
+
+.btn-outline:hover {
+  background-color: whitesmoke;
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.hero-stats div {
+  min-width: 150px;
+  padding: 14px 18px;
+  border: 1px solid lightgray;
+  border-radius: 12px;
+  background-color: white;
+}
+
+.hero-stats strong {
+  display: block;
+  color: blue;
+  font-size: 22px;
+}
+
+.hero-stats span {
+  color: gray;
+  font-size: 13px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.feature-card {
+  padding: 20px;
+  border: 1px solid lightgray;
+  border-radius: 16px;
+  background-color: white;
+}
+
+.feature-card h3 {
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+.feature-card p {
+  color: gray;
+  font-size: 14px;
+}
+
+@media (max-width: 720px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.hero h1 {
+  color: darkblue;
+}
+
+.heading h2 {
+  color: darkblue;
+}
+
+.feature-card h3 {
+  color: #1e3a8a;
 }

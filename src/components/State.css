@@ -1,0 +1,64 @@
+.state-page {
+  padding: 28px;
+  border: 1px solid lightgray;
+  border-radius: 16px;
+  background-color: white;
+}
+
+.state-page h2 {
+  margin-top: 24px;
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+.state-page h2:first-child {
+  margin-top: 0;
+}
+
+.state-page p {
+  margin-bottom: 8px;
+  color: #444444;
+}
+
+.state-page input {
+  width: 100%;
+  max-width: 320px;
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  border: 1px solid lightgray;
+  border-radius: 10px;
+  background-color: whitesmoke;
+}
+
+.state-page input:focus {
+  outline: none;
+  border-color: blue;
+  background-color: white;
+}
+
+.state-page button {
+  margin-right: 8px;
+  margin-bottom: 8px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: blue;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.state-page button:hover {
+  background-color: darkblue;
+}
+
+.state-page h1 {
+  margin-top: 8px;
+  margin-bottom: 12px;
+  font-size: 24px;
+}
+
+.state-page h2 {
+  color: darkblue;
+}

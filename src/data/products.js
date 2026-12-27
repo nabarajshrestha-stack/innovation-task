@@ -5,6 +5,8 @@ const products = [
     discount: 34,
     stars: '★★★★☆',
     reviews: 41,
+    category: 'Home & Kitchen',
+    description: 'Soft silicon panda night light with a warm glow, perfect for bedrooms and gifts.',
     image: 'https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?auto=format&fit=crop&w=400&q=80',
   },
   {
@@ -13,6 +15,8 @@ const products = [
     discount: 28,
     stars: '★★★★★',
     reviews: 0,
+    category: 'Fashion',
+    description: 'Warm three-piece winter set with puffer half jacket and polar fleece layers for cold weather.',
     image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=400&q=80',
   },
   {
@@ -21,6 +25,8 @@ const products = [
     discount: 13,
     stars: '★★★★☆',
     reviews: 6,
+    category: 'Toys',
+    description: 'Remote control flying aircraft toy with easy controls, fun for kids and beginners.',
     image: 'https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=400&q=80',
   },
   {
@@ -29,6 +35,8 @@ const products = [
     discount: 0,
     stars: '★★★★☆',
     reviews: 3,
+    category: 'Fashion',
+    description: 'Elegant Anarkali gown with matching dupatta, ideal for festivals and special occasions.',
     image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=400&q=80',
   },
   {
@@ -37,6 +45,8 @@ const products = [
     discount: 13,
     stars: '★★★★☆',
     reviews: 14,
+    category: 'Fashion',
+    description: 'Lightweight two-piece summer outfit made with breathable fabric for everyday comfort.',
     image: 'https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=400&q=80',
   },
   {
@@ -45,6 +55,8 @@ const products = [
     discount: 0,
     stars: '★★★★★',
     reviews: 0,
+    category: 'Books',
+    description: 'Traditional Nepali book with stories that celebrate culture and everyday life.',
     image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=400&q=80',
   },
   {
@@ -53,6 +65,8 @@ const products = [
     discount: 32,
     stars: '★★★★☆',
     reviews: 37,
+    category: 'Electronics',
+    description: 'Wireless keyboard and mouse combo with reliable connection and comfortable typing.',
     image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=400&q=80',
   },
   {
@@ -61,6 +75,8 @@ const products = [
     discount: 60,
     stars: '★★★★★',
     reviews: 257,
+    category: 'Electronics',
+    description: 'Lightweight black over-ear headphones with clear sound and comfortable ear cushions.',
     image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80',
   },
   {
@@ -69,6 +85,8 @@ const products = [
     discount: 48,
     stars: '★★★★☆',
     reviews: 20,
+    category: 'Electronics',
+    description: 'Modern Bluetooth earbuds with compact charging case and clear wireless audio.',
     image: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=400&q=80',
   },
   {
@@ -77,6 +95,8 @@ const products = [
     discount: 29,
     stars: '★★★★☆',
     reviews: 1359,
+    category: 'Electronics',
+    description: 'Adjustable aluminium laptop stand that improves posture and keeps your desk cool.',
     image: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=400&q=80',
   },
   {
@@ -85,6 +105,8 @@ const products = [
     discount: 59,
     stars: '★★★☆☆',
     reviews: 2,
+    category: 'Fashion',
+    description: 'Heavy warm sherpa-lined hoodie with soft fur finish for chilly winter days.',
     image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=400&q=80',
   },
   {
@@ -93,6 +115,8 @@ const products = [
     discount: 28,
     stars: '★★★★★',
     reviews: 10,
+    category: 'Gaming',
+    description: 'PlayStation 4 console with DualShock controller for gaming and entertainment.',
     image: 'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=400&q=80',
   },
 ]

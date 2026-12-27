@@ -1,10 +1,8 @@
 // Import the CSS file for this component
 import { Link } from 'react-router-dom'
 import products from '../data/products'
+import SectionHeading from './SectionHeading'
 import './Product.css'
-
-// This array holds all the products we want to show on the page.
-// Each product is an object with a few simple details.
 
 // Helper function to add commas to big prices.
 // Example: 2100 becomes "2,100"
@@ -16,7 +14,14 @@ function addCommas(number) {
 export default function Product() {
   return (
     // Gray background that covers the whole area
-    <div className="product-page">
+    <div id="products" className="product-page">
+      <div className="container">
+        <SectionHeading
+          eyebrow="Products"
+          title="Featured products"
+          subtitle="Browse popular products with clear prices, ratings and details."
+        />
+      </div>
       {/* Flex container that places all cards in a row and wraps them */}
       <div className="product-grid">
         {/* Loop over every product and create one card for each */}
@@ -32,6 +37,7 @@ export default function Product() {
             {/* Product details (title, price, rating) */}
             <div className="product-info">
               {/* Product name */}
+              <p className="product-category">{product.category}</p>
               <h3 className="product-title">{product.name}</h3>
 
               {/* Price and discount on the same line */}
@@ -43,6 +49,8 @@ export default function Product() {
                   <span className="product-discount">-{product.discount}%</span>
                 )}
               </div>
+
+              <p className="product-description">{product.description}</p>
 
               {/* Stars and number of reviews */}
               <div className="product-rating">
@@ -67,5 +75,3 @@ export default function Product() {
     </div>
   )
 }
-
-
