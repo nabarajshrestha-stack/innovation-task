@@ -1,8 +1,7 @@
 // Import the CSS file for this component
 import { Link } from 'react-router-dom'
-import products from '../data/products'
+import products from '../../data/products.jsx'
 import SectionHeading from './SectionHeading'
-import './Product.css'
 
 // Helper function to add commas to big prices.
 // Example: 2100 becomes "2,100"

@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import './State.css'
 
 export default function State() {
   const [count, setCount] = useState(0)

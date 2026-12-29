@@ -1,5 +1,4 @@
 import { useLocation, useNavigate } from 'react-router-dom'
-import './Profile.css'
 
 const fieldLabels = {
   fullName: 'Full Name',
@@ -27,7 +26,7 @@ export default function Profile() {
           <button
             type="button"
             className="back-btn"
-            onClick={() => navigate('/')}
+            onClick={() => navigate('/register')}
           >
             Go to Registration
           </button>
@@ -61,7 +60,7 @@ export default function Profile() {
         <button
           type="button"
           className="back-btn"
-          onClick={() => navigate('/')}
+          onClick={() => navigate('/register')}
         >
           Back to Registration
         </button>

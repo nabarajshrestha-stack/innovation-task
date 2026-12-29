@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
-import products from '../data/products'
-import './Product.css'
+import products from '../../data/products.jsx'
 
 export default function DetailPage() {
   const location = useLocation()

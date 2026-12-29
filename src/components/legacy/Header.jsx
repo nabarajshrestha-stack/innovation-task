@@ -4,12 +4,12 @@ export default function Header() {
   return (
     <header className="header">
       <div className="container row">
-        <Link to="/home" className="logo">
+        <Link to="/" className="logo">
           Aadim Innovation
         </Link>
 
         <nav className="nav">
-          <Link to="/home">Home</Link>
+          <Link to="/">Home</Link>
           <Link to="/about">About</Link>
           <Link to="/features">Services</Link>
           <Link to="/products">Products</Link>
@@ -20,6 +20,7 @@ export default function Header() {
           <Link to="/contact">Contact</Link>
           <Link to="/register">Register</Link>
           <Link to="/profile">Profile</Link>
+          <Link to="/dashboard">Dashboard</Link>
         </nav>
       </div>
     </header>
