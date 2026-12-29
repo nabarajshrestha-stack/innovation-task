@@ -1,14 +1,28 @@
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+:root {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont,
+    'Helvetica Neue', Arial, sans-serif;
+  color: #0f172a;
+  background-color: #f1f5f9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  background-color: white;
-  color: #222222;
-  line-height: 1.6;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  line-height: 1.5;
 }
 
 a {
@@ -18,14 +32,21 @@ a {
 
 button,
 input,
+select,
 textarea {
   font-family: inherit;
-  font-size: 16px;
+  font-size: 14px;
+  color: inherit;
 }
 
-.container {
-  width: 90%;
-  max-width: 960px;
-  margin-left: auto;
-  margin-right: auto;
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+}
+
+#root {
+  min-height: 100vh;
 }
