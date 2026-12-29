@@ -338,3 +338,7 @@
 .feature-card h3 {
   color: #1e3a8a;
 }
+
+body {
+  background: linear-gradient(135deg, #e8f1ff 0%, #f7fbff 50%, #dbeafe 100%);
+}
