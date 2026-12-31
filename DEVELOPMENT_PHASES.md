@@ -1,16 +1,16 @@
 # Development Phases Document
 
-## Project: Aadim Innovation — Others Pages
+## Project: Aadim Innovation — Home + Student Dashboard
 
 - **Branch:** `main`
-- **Technology:** React, Vite, React Router, CSS and browser state
-- **Document purpose:** Describe every development phase of the pages kept on the `main` branch in a simple format for a college report or project presentation.
+- **Technology:** React, Vite, React Router, CSS and browser `localStorage`
+- **Document purpose:** Describe every development phase of the pages on the `main` branch in a simple format for a college report or project presentation.
 
 ---
 
 ## 1. Project Overview
 
-This branch contains the original Home website and practice pages. All files for these pages live inside `src/components/others/`. The Student Management System is kept separately on the `student-management` branch.
+The `main` branch contains the original Home website and practice pages inside `src/components/others/`, plus the Student Management Dashboard at `/dashboard` inside `src/components/student-management/`. The separate `student-management` branch keeps only the Student Management System with the Dashboard at `/`.
 
 ### Main modules
 
@@ -23,7 +23,12 @@ This branch contains the original Home website and practice pages. All files for
 | Practice pages | `State.jsx`, `Rendering.jsx`, `UseEffect.jsx` | React hook and rendering practice |
 | Shared helper | `SectionHeading.jsx` | Reusable section heading |
 | Product data | `src/data/products.jsx` | Product list used by shop pages |
-| Styles | `legacy.css`, page CSS files | All styles scoped under `.legacy-app` |
+| Styles | `legacy.css`, page CSS files | Old page styles scoped under `.legacy-app` |
+| Student layout | `AppLayout.jsx` | Student header, navigation, modal and toast |
+| Student pages | `DashboardPage.jsx`, `StudentsPage.jsx`, `AddStudentPage.jsx`, `EditStudentPage.jsx` | Dashboard CRUD routes |
+| Student components | `Dashboard.jsx`, `StudentList.jsx`, `StudentForm.jsx`, `StudentDetails.jsx` | Student UI |
+| Student state | `StudentContext.jsx`, `StudentProvider.jsx`, `studentData.jsx` | Shared data, validation, `localStorage` |
+| Dashboard styles | `App.css` | Dashboard styling |
 
 ### Routes
 
@@ -42,6 +47,10 @@ This branch contains the original Home website and practice pages. All files for
 | `/use-effect` | UseEffect practice |
 | `/register` | Register |
 | `/profile` | Profile |
+| `/dashboard` | Student Dashboard |
+| `/dashboard/students` | All Students |
+| `/dashboard/students/add` | Add Student |
+| `/dashboard/students/:studentId/edit` | Edit Student |
 | Any other URL | Page not found |
 
 ---
@@ -81,7 +90,8 @@ Understand what the website pages must do.
 - Build a registration form with validation and a profile page.
 - Build practice pages for `useState`, rendering and `useEffect`.
 - Keep all old pages inside `src/components/others/`.
-- Remove the Dashboard link and student management files from this branch.
+- Add the Student Management Dashboard at `/dashboard` with BCA, CSIT, BBA and BBM courses.
+- Make `/` redirect to `/home` as the main page.
 
 ### Deliverables
 - Page list
@@ -106,7 +116,7 @@ Plan the file structure, routes and shared layout.
 - Plan a shared header and footer.
 - Plan a scroll helper for page changes and `#hash` links.
 - Plan one scoped CSS file for the old pages.
-- Do not use `App.css` or any student management files on this branch.
+- Keep old styles in `legacy.css` and student Dashboard styles in `App.css`.
 
 ### Planned folder structure
 
@@ -221,10 +231,19 @@ Build all pages and interactions.
 - Create `Rendering.jsx` with conditional rendering, login and role examples.
 - Create `UseEffect.jsx` with run-on-change, run-once and timer cleanup examples.
 
+#### 6.7 Student Dashboard
+- Add `StudentProvider` and student context.
+- Add student data loading with `localStorage`.
+- Add Dashboard, All Students, Add Student and Edit Student routes under `/dashboard`.
+- Add the student form, list, details modal and toast.
+- Add course options: BCA, CSIT, BBA and BBM.
+- Add Dashboard link in the Header and Home link in the student navigation.
+- Add `App.css` for Dashboard styles.
+
 ### Deliverables
-- Complete React app for others pages
+- Complete React app with others pages and Student Dashboard
 - All routes working
-- All forms and product actions working
+- All forms, product actions and student CRUD actions working
 
 ### Status
 Completed.
@@ -245,13 +264,13 @@ Check that every page and interaction works without errors.
 | Browser test | Pages and actions work in a real browser |
 | Navigation test | Header links and routes open the correct page |
 | Form test | Validation errors and success states work |
-| Branch check | No student management files or Dashboard link on `main` |
+| Branch check | `main` has Home at `/home` and Dashboard at `/dashboard`; `student-management` stays student-only |
 
 ### Browser test checklist
 
 - `/` redirects to `/home`, which opens the Home page with Header, Hero, sections, products, Contact and Footer.
-- Header has no Dashboard link.
-- Home does not load `App.css`.
+- Header has a Dashboard link to `/dashboard`.
+- `/home` uses `LegacyLayout` and `legacy.css`.
 - About, Services, Products and Contact links open their pages.
 - Contact form submits and shows a success message.
 - Product details show the product and four related items.
@@ -267,12 +286,16 @@ Check that every page and interaction works without errors.
 - Profile opened directly shows No User Data.
 - `/home` opens the Home page.
 - Unknown URLs show Page not found with Go Home.
+- `/dashboard` opens the student Dashboard.
+- Student add, view, edit, delete, search, filter and reload persistence work.
+- Dashboard has BCA, CSIT, BBA and BBM courses.
 
 ### Test result
 
 - Lint: passed
 - Build: passed
-- Browser checks: 31 checks passed
+- Others browser checks: 32 checks passed
+- Dashboard browser checks: 23 checks passed
 
 ### Status
 Completed.
@@ -287,14 +310,14 @@ Prepare a clean production build and keep the repository organized.
 ### Tasks
 - Run `npm run build`.
 - Confirm the output is created in `dist/`.
-- Keep only others pages on the `main` branch.
-- Keep student management files on the `student-management` branch.
+- Keep others pages and the `/dashboard` student section on the `main` branch.
+- Keep the `student-management` branch student-only with root routes.
 - Push the branch to GitHub.
 - Confirm only two branches remain: `main` and `student-management`.
 
 ### Deliverables
 - Production build in `dist/`
-- Clean branch with others pages only
+- Working `main` branch with `/home` and `/dashboard`
 - GitHub branch `main`
 
 ### Status
@@ -355,6 +378,8 @@ The `main` branch is a complete React website with:
 - Product popup at `/pop`
 - Registration and Profile pages
 - State, Rendering and UseEffect practice pages
+- Student Dashboard at `/dashboard`, `/dashboard/students`, `/dashboard/students/add` and `/dashboard/students/:studentId/edit`
+- Courses BCA, CSIT, BBA and BBM
+- Student add, view, edit, delete, search, filter and localStorage saving
 - Shared Header, Footer and ScrollToHash helper
-- Scoped legacy styles in `legacy.css`
-- No Dashboard link and no student management files
+- Scoped legacy styles in `legacy.css` and Dashboard styles in `App.css`

@@ -1,4 +1,12 @@
+import './App.css'
 import { BrowserRouter, Routes, Route, Link, Navigate } from 'react-router-dom'
+
+import { StudentProvider } from './components/student-management/context/StudentProvider.jsx'
+import AppLayout from './components/student-management/layout/AppLayout.jsx'
+import DashboardPage from './components/student-management/pages/DashboardPage.jsx'
+import StudentsPage from './components/student-management/pages/StudentsPage.jsx'
+import AddStudentPage from './components/student-management/pages/AddStudentPage.jsx'
+import EditStudentPage from './components/student-management/pages/EditStudentPage.jsx'
 
 import LegacyLayout from './components/others/LegacyLayout.jsx'
 import Hero from './components/others/Hero.jsx'
@@ -16,47 +24,56 @@ import UseEffect from './components/others/UseEffect.jsx'
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route element={<LegacyLayout />}>
-          <Route index element={<Navigate to="/home" replace />} />
+    <StudentProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<LegacyLayout />}>
+            <Route index element={<Navigate to="/home" replace />} />
+            <Route
+              path="/home"
+              element={
+                <>
+                  <Hero />
+                  <About />
+                  <Features />
+                  <Product />
+                  <Contact />
+                </>
+              }
+            />
+            <Route path="/about" element={<About />} />
+            <Route path="/features" element={<Features />} />
+            <Route path="/products" element={<Product />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/detail-page/:index" element={<DetailPage />} />
+            <Route path="/render" element={<Rendering />} />
+            <Route path="/state" element={<State />} />
+            <Route path="/pop" element={<Popup />} />
+            <Route path="/use-effect" element={<UseEffect />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/profile" element={<Profile />} />
+          </Route>
+
+          <Route path="/dashboard" element={<AppLayout />}>
+            <Route index element={<DashboardPage />} />
+            <Route path="students" element={<StudentsPage />} />
+            <Route path="students/add" element={<AddStudentPage />} />
+            <Route path="students/:studentId/edit" element={<EditStudentPage />} />
+          </Route>
+
           <Route
-            path="/home"
+            path="*"
             element={
-              <>
-                <Hero />
-                <About />
-                <Features />
-                <Product />
-                <Contact />
-              </>
+              <div className="detail-page">
+                <h1>Page not found</h1>
+                <Link to="/home" className="btn">
+                  Go Home
+                </Link>
+              </div>
             }
           />
-          <Route path="/about" element={<About />} />
-          <Route path="/features" element={<Features />} />
-          <Route path="/products" element={<Product />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/detail-page/:index" element={<DetailPage />} />
-          <Route path="/render" element={<Rendering />} />
-          <Route path="/state" element={<State />} />
-          <Route path="/pop" element={<Popup />} />
-          <Route path="/use-effect" element={<UseEffect />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/profile" element={<Profile />} />
-        </Route>
-
-        <Route
-          path="*"
-          element={
-            <div className="detail-page">
-              <h1>Page not found</h1>
-              <Link to="/home" className="btn">
-                Go Home
-              </Link>
-            </div>
-          }
-        />
-      </Routes>
-    </BrowserRouter>
+        </Routes>
+      </BrowserRouter>
+    </StudentProvider>
   )
 }

@@ -20,6 +20,7 @@ export default function Header() {
           <Link to="/contact">Contact</Link>
           <Link to="/register">Register</Link>
           <Link to="/profile">Profile</Link>
+          <Link to="/dashboard">Dashboard</Link>
         </nav>
       </div>
     </header>
