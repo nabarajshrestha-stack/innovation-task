@@ -1,15 +1,6 @@
 import { useState } from 'react'
 
-const COURSE_OPTIONS = [
-  'Computer Science',
-  'Business Administration',
-  'Electrical Engineering',
-  'Mathematics',
-  'Graphic Design',
-  'English Literature',
-  'Mechanical Engineering',
-  'Data Science',
-]
+const COURSE_OPTIONS = ['BCA', 'CSIT', 'BBA', 'BBM']
 
 const EMPTY_FORM = {
   studentId: '',

@@ -4,6 +4,10 @@ A beginner-friendly React app for managing student records. This branch (`studen
 
 You can add, view, edit, delete, search and filter students. All data is saved in the browser using `localStorage`, so no backend or database is needed.
 
+The available courses are **BCA**, **CSIT**, **BBA** and **BBM**.
+
+See [`DEVELOPMENT_PHASES.md`](./DEVELOPMENT_PHASES.md) for the full development phase document.
+
 ## 1. How to run
 
 ```bash
@@ -138,7 +142,7 @@ Each student looks like this:
   email: 'aarav.sharma@example.com',
   phone: '+977 9841001122',
   gender: 'Male',
-  course: 'Computer Science',
+  course: 'BCA',
   address: 'Kathmandu, Nepal',
 }
 ```
@@ -260,8 +264,10 @@ It has **Edit Student** and **Close** buttons. It closes when clicking the overl
 3. Add it to the details modal in `StudentDetails.jsx`.
 4. Add it to the search text in `StudentList.jsx` if needed.
 
-### Add a new course
-Open `src/components/student-management/students/StudentForm.jsx` and add the course to `COURSE_OPTIONS`.
+### Courses
+The available courses are **BCA**, **CSIT**, **BBA** and **BBM**. They are defined in `COURSE_OPTIONS` inside `StudentForm.jsx`.
+
+To add a new course, open `src/components/student-management/students/StudentForm.jsx` and add it to `COURSE_OPTIONS`.
 
 ### Change the storage key
 Open `src/components/student-management/data/studentData.jsx` and change `STORAGE_KEY`.
