@@ -4,12 +4,12 @@ export default function Header() {
   return (
     <header className="header">
       <div className="container row">
-        <Link to="/" className="logo">
+        <Link to="/home" className="logo">
           Aadim Innovation
         </Link>
 
         <nav className="nav">
-          <Link to="/">Home</Link>
+          <Link to="/home">Home</Link>
           <Link to="/about">About</Link>
           <Link to="/features">Services</Link>
           <Link to="/products">Products</Link>

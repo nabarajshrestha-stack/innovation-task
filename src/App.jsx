@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Link, Navigate } from 'react-router-dom'
 
 import LegacyLayout from './components/others/LegacyLayout.jsx'
 import Hero from './components/others/Hero.jsx'
@@ -19,18 +19,7 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route element={<LegacyLayout />}>
-          <Route
-            index
-            element={
-              <>
-                <Hero />
-                <About />
-                <Features />
-                <Product />
-                <Contact />
-              </>
-            }
-          />
+          <Route index element={<Navigate to="/home" replace />} />
           <Route
             path="/home"
             element={
@@ -61,7 +50,7 @@ export default function App() {
           element={
             <div className="detail-page">
               <h1>Page not found</h1>
-              <Link to="/" className="btn">
+              <Link to="/home" className="btn">
                 Go Home
               </Link>
             </div>

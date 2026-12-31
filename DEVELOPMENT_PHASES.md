@@ -29,8 +29,8 @@ This branch contains the original Home website and practice pages. All files for
 
 | Route | Page |
 |---|---|
-| `/` | Home |
-| `/home` | Home |
+| `/` | Redirects to `/home` |
+| `/home` | Home (main page) |
 | `/about` | About |
 | `/features` | Services |
 | `/products` | Products |
@@ -249,7 +249,7 @@ Check that every page and interaction works without errors.
 
 ### Browser test checklist
 
-- Home opens at `/` with Header, Hero, sections, products, Contact and Footer.
+- `/` redirects to `/home`, which opens the Home page with Header, Hero, sections, products, Contact and Footer.
 - Header has no Dashboard link.
 - Home does not load `App.css`.
 - About, Services, Products and Contact links open their pages.
@@ -349,7 +349,7 @@ Ongoing as the project grows.
 
 The `main` branch is a complete React website with:
 
-- Home at `/` and `/home`
+- `/` redirects to `/home`, the main Home page
 - About, Services, Products and Contact pages
 - Product details at `/detail-page/:index`
 - Product popup at `/pop`

@@ -82,8 +82,8 @@ All pages for this branch live inside `src/components/others/`.
 
 | URL | Page | Components |
 |---|---|---|
-| `/` | Home | `LegacyLayout` + `Hero`, `About`, `Features`, `Product`, `Contact` |
-| `/home` | Same Home page | Same components as `/` |
+| `/` | Redirects to `/home` | `Navigate` |
+| `/home` | Home (main page) | `LegacyLayout` + `Hero`, `About`, `Features`, `Product`, `Contact` |
 | `/about` | About | `About` |
 | `/features` | Services | `Features` |
 | `/products` | Products | `Product` |
@@ -123,7 +123,7 @@ main.jsx
 Starts React and renders `<App />` inside `#root`. It also imports `index.css`.
 
 ### `src/App.jsx`
-Contains `BrowserRouter`, `Routes` and `Route`. Every page uses `LegacyLayout`. Unknown URLs show **Page not found** with a **Go Home** link.
+Contains `BrowserRouter`, `Routes` and `Route`. Opening `/` redirects to `/home`, the main page. Every page uses `LegacyLayout`. Unknown URLs show **Page not found** with a **Go Home** link to `/home`.
 
 ### `src/index.css`
 Global reset and base styles: font, background, box sizing and input styles.
@@ -186,7 +186,7 @@ Scrolls to the top when the page changes and scrolls to a section when the URL h
 
 Run `npm run dev` and test:
 
-1. `/` opens the Home page with Header, hero, about, services, products, contact and footer.
+1. `/` redirects to `/home`, which opens the Home page with Header, hero, about, services, products, contact and footer.
 2. Header links to About, Services, Products, Contact, Register and Profile.
 3. Popup, State, Render and UseEffect pages open from the header.
 4. Product **View Details** opens `/detail-page/:index` and quantity buttons work.
