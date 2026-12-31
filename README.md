@@ -2,6 +2,8 @@
 
 A beginner-friendly React website with the old Home, shop, practice and account pages. This branch (`main`) contains only these pages inside `src/components/others/`. The Student Management System lives on the separate `student-management` branch.
 
+See [`DEVELOPMENT_PHASES.md`](./DEVELOPMENT_PHASES.md) for the full development phase document.
+
 ## 1. How to run
 
 ```bash
