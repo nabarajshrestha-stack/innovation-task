@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import StudentForm from '../components/students/StudentForm.jsx'
+import StudentForm from '../students/StudentForm.jsx'
 import { useStudents } from '../context/StudentContext.jsx'
 
 export default function AddStudentPage() {
@@ -8,7 +8,7 @@ export default function AddStudentPage() {
 
   function handleSubmit(formData) {
     addStudent(formData)
-    navigate('/dashboard/students')
+    navigate('/students')
   }
 
   return (
@@ -17,7 +17,7 @@ export default function AddStudentPage() {
         initialData={null}
         existingStudents={students}
         onSubmit={handleSubmit}
-        onCancel={() => navigate('/dashboard/students')}
+        onCancel={() => navigate('/students')}
       />
     </section>
   )

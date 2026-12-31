@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import Dashboard from '../components/dashboard/Dashboard.jsx'
+import Dashboard from '../dashboard/Dashboard.jsx'
 import { useStudents } from '../context/StudentContext.jsx'
 
 export default function DashboardPage() {
@@ -16,7 +16,7 @@ export default function DashboardPage() {
   } = useStudents()
 
   function handleEditStudent(student) {
-    navigate('/dashboard/students/' + student.studentId + '/edit')
+    navigate('/students/' + student.studentId + '/edit')
   }
 
   return (
@@ -26,7 +26,7 @@ export default function DashboardPage() {
       courseFilter={courseFilter}
       onSearchChange={setSearchQuery}
       onCourseFilterChange={setCourseFilter}
-      onAddStudent={() => navigate('/dashboard/students/add')}
+      onAddStudent={() => navigate('/students/add')}
       onDashboardAdd={addStudent}
       onViewStudent={setSelectedStudent}
       onEditStudent={handleEditStudent}

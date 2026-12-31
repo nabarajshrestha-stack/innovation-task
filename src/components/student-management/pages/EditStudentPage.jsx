@@ -1,5 +1,5 @@
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import StudentForm from '../components/students/StudentForm.jsx'
+import StudentForm from '../students/StudentForm.jsx'
 import { useStudents } from '../context/StudentContext.jsx'
 
 export default function EditStudentPage() {
@@ -20,7 +20,7 @@ export default function EditStudentPage() {
         <div className="panel empty-state">
           <h4>Student not found</h4>
           <p>This student record does not exist anymore.</p>
-          <Link to="/dashboard/students" className="btn btn-primary">
+          <Link to="/students" className="btn btn-primary">
             Back to All Students
           </Link>
         </div>
@@ -30,7 +30,7 @@ export default function EditStudentPage() {
 
   function handleSubmit(formData) {
     updateStudent(student.studentId, formData)
-    navigate('/dashboard/students')
+    navigate('/students')
   }
 
   return (
@@ -40,7 +40,7 @@ export default function EditStudentPage() {
         initialData={student}
         existingStudents={students}
         onSubmit={handleSubmit}
-        onCancel={() => navigate('/dashboard/students')}
+        onCancel={() => navigate('/students')}
       />
     </section>
   )

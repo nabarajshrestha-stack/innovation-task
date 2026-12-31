@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import StudentList from '../components/students/StudentList.jsx'
+import StudentList from '../students/StudentList.jsx'
 import { useStudents } from '../context/StudentContext.jsx'
 
 export default function StudentsPage() {
@@ -15,7 +15,7 @@ export default function StudentsPage() {
   } = useStudents()
 
   function handleEditStudent(student) {
-    navigate('/dashboard/students/' + student.studentId + '/edit')
+    navigate('/students/' + student.studentId + '/edit')
   }
 
   return (
@@ -28,7 +28,7 @@ export default function StudentsPage() {
         <button
           type="button"
           className="btn btn-primary"
-          onClick={() => navigate('/dashboard/students/add')}
+          onClick={() => navigate('/students/add')}
         >
           + Add Student
         </button>
@@ -40,7 +40,7 @@ export default function StudentsPage() {
         courseFilter={courseFilter}
         onSearchChange={setSearchQuery}
         onCourseFilterChange={setCourseFilter}
-        onAddStudent={() => navigate('/dashboard/students/add')}
+        onAddStudent={() => navigate('/students/add')}
         onViewStudent={setSelectedStudent}
         onEditStudent={handleEditStudent}
         onDeleteStudent={deleteStudent}
