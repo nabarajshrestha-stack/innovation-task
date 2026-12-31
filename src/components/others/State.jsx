@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import './State.css'
 
 export default function State() {
   const [count, setCount] = useState(0)
@@ -13,7 +12,7 @@ export default function State() {
     <div className="detail-page state-page">
       <h2>Counter</h2>
       <p>Count: {count}</p>
-      <input type="number" value={step} min="1" onChange={(e) => setStep(Number(e.target.value))} />
+      <input type="number" value={step} min="1" onChange={(e) => setStep(Math.max(1, Number(e.target.value) || 1))} />
       <br />
       <button onClick={() => setCount(count + step)}>Increase</button>
       <button onClick={() => setCount(count - step)}>Decrease</button>

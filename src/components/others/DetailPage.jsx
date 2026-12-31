@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
-import products from '../data/products'
-import './Product.css'
+import products from '../../data/products.jsx'
 
 export default function DetailPage() {
   const location = useLocation()
@@ -20,7 +19,7 @@ export default function DetailPage() {
     return (
       <div className="detail-page">
         <h1>Product not found</h1>
-        <Link to="/#products" className="btn">Back to Products</Link>
+        <Link to="/home#products" className="btn">Back to Products</Link>
       </div>
     )
   }
@@ -55,7 +54,7 @@ export default function DetailPage() {
             <button className="btn" onClick={() => setMessage(`Order placed for ${quantity} item(s).`)}>Buy Now</button>
           </div>
           {message && <p className="detail-message">{message}</p>}
-          <Link to="/#products" className="btn">Back to Products</Link>
+          <Link to="/home#products" className="btn">Back to Products</Link>
         </div>
       </div>
       <h2 className="related-title">Related Products</h2>

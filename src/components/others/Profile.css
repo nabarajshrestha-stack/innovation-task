@@ -1,0 +1,132 @@
+.profile-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.profile-card {
+  width: 100%;
+  max-width: 560px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 36px 32px;
+  box-shadow: 0 18px 45px rgba(37, 99, 235, 0.15);
+  border: 1px solid #dbeafe;
+}
+
+.empty-state {
+  text-align: center;
+}
+
+.profile-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.brand-badge {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.3);
+}
+
+.profile-header h1,
+.empty-state h1 {
+  font-size: 26px;
+  color: #1e3a8a;
+  margin-bottom: 6px;
+}
+
+.profile-header p,
+.empty-state p {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 24px;
+}
+
+.profile-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.profile-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 14px 16px;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  background: #f8fbff;
+}
+
+.profile-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e40af;
+}
+
+.profile-value {
+  font-size: 15px;
+  font-weight: 500;
+  color: #334155;
+  word-break: break-word;
+  text-align: right;
+}
+
+.back-btn {
+  width: 100%;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+}
+
+.back-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 22px rgba(37, 99, 235, 0.35);
+}
+
+.back-btn:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 480px) {
+  .profile-card {
+    padding: 28px 20px;
+    border-radius: 16px;
+  }
+
+  .profile-header h1,
+  .empty-state h1 {
+    font-size: 22px;
+  }
+
+  .profile-item {
+    flex-direction: column;
+  }
+
+  .profile-value {
+    text-align: left;
+  }
+}

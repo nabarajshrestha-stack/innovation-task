@@ -1,5 +1,4 @@
 import React, { useState } from 'react'
-import './Rendering.css'
 
 export default function Rendering() {
   const [loggedIn, setLoggedIn] = useState(false)

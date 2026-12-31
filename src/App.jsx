@@ -1,48 +1,73 @@
-import React from 'react'
-import './App.css'
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
 
-import Header from './Header'
-import Hero from './components/Hero'
-import About from './components/About'
-import Product from './components/Product'
-import Contact from './components/Contact'
-import Footer from './components/Footer'
-import DetailPage from './components/DetailPage'
-import Rendering from './components/Rendering'
-import State from './components/State'
-import Popup from './components/Popup'
-import Features from './components/Features'
-import ScrollToHash from './components/ScrollToHash'
+import LegacyLayout from './components/others/LegacyLayout.jsx'
+import Hero from './components/others/Hero.jsx'
+import About from './components/others/About.jsx'
+import Features from './components/others/Features.jsx'
+import Product from './components/others/Product.jsx'
+import Contact from './components/others/Contact.jsx'
+import DetailPage from './components/others/DetailPage.jsx'
+import Rendering from './components/others/Rendering.jsx'
+import State from './components/others/State.jsx'
+import Popup from './components/others/Popup.jsx'
+import Register from './components/others/Register.jsx'
+import Profile from './components/others/Profile.jsx'
+import UseEffect from './components/others/UseEffect.jsx'
 
 export default function App() {
   return (
     <BrowserRouter>
-      <ScrollToHash />
-      <Header />
-      <main>
-        <Routes>
-          <Route path="/" element={
-            <>
-              <Hero />
-              <About />
-              <Features />
-              <Product />
-              <Contact />
-            </> }/>
+      <Routes>
+        <Route element={<LegacyLayout />}>
+          <Route
+            index
+            element={
+              <>
+                <Hero />
+                <About />
+                <Features />
+                <Product />
+                <Contact />
+              </>
+            }
+          />
+          <Route
+            path="/home"
+            element={
+              <>
+                <Hero />
+                <About />
+                <Features />
+                <Product />
+                <Contact />
+              </>
+            }
+          />
+          <Route path="/about" element={<About />} />
+          <Route path="/features" element={<Features />} />
+          <Route path="/products" element={<Product />} />
+          <Route path="/contact" element={<Contact />} />
           <Route path="/detail-page/:index" element={<DetailPage />} />
           <Route path="/render" element={<Rendering />} />
           <Route path="/state" element={<State />} />
           <Route path="/pop" element={<Popup />} />
-          <Route path="*" element={
+          <Route path="/use-effect" element={<UseEffect />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/profile" element={<Profile />} />
+        </Route>
+
+        <Route
+          path="*"
+          element={
             <div className="detail-page">
               <h1>Page not found</h1>
-              <Link to="/" className="btn">Go Home</Link>
+              <Link to="/" className="btn">
+                Go Home
+              </Link>
             </div>
-          } />
-        </Routes>
-      </main>
-      <Footer />
+          }
+        />
+      </Routes>
     </BrowserRouter>
   )
 }

@@ -15,10 +15,10 @@ export default function Hero() {
         </p>
 
         <div className="hero-actions">
-          <Link to="/#contact" className="btn">
+          <Link to="/home#contact" className="btn">
             Get in Touch
           </Link>
-          <Link to="/#products" className="btn btn-outline">
+          <Link to="/home#products" className="btn btn-outline">
             Browse Products
           </Link>
         </div>

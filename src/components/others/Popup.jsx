@@ -1,6 +1,6 @@
 import React, {useState} from 'react'
-import SelectedProduct from './SelectedProduct'
-import products from '../data/products'
+import SelectedProduct from './SelectedProduct.jsx'
+import products from '../../data/products.jsx'
 
 export default function Popup() {
   let [selectedProduct, setSelectedProduct] = useState(null)

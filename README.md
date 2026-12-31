@@ -1,119 +1,196 @@
-# Aadim Innovation — Beginner React Project
+# Aadim Innovation — Others Pages
 
-A simple one-page website built with **React** and **Vite**.  
-The goal of this project is to learn how React components work by reading small, well-commented files.
+A beginner-friendly React website with the old Home, shop, practice and account pages. This branch (`main`) contains only these pages inside `src/components/others/`. The Student Management System lives on the separate `student-management` branch.
 
----
-
-## 1. How to run the project
-
-Open a terminal in this folder and run:
+## 1. How to run
 
 ```bash
-npm install     # only the first time (downloads dependencies)
-npm run dev     # starts the development server
+npm install
+npm run dev
 ```
 
-Then open the link shown in the terminal, usually:
+Open the link shown in the terminal, usually `http://localhost:5173/`.
 
-```
-http://localhost:5173/
-```
-
-To let other devices on the same Wi-Fi open it:
+Other commands:
 
 ```bash
-npm run dev -- --host
+npm run build
+npm run preview
+npm run lint
 ```
 
-Vite will print a **Network** URL like `http://192.168.x.x:5173/`.
+## 2. Technologies used
 
-To stop the server, press `Ctrl + C` in the terminal.
-
----
-
-## 2. What is React?
-
-React lets you build a webpage out of small pieces called **components**.
-
-- A **component** is a JavaScript function that returns **JSX** (HTML-like code).
-- You can reuse a component anywhere, like `<Header />` or `<Contact />`.
-- **Props** are inputs passed to a component, like `<SectionHeading title="Contact" />`.
-- **State** is data that can change while the page is open, created with `useState`.
-
-That's almost everything this project uses!
-
----
+| Tool | Purpose |
+|---|---|
+| React | Builds pages from components |
+| Vite | Runs the development server and builds the app |
+| React Router | Handles links and page URLs |
+| CSS | Styles the pages through `src/index.css` and `src/components/others/legacy.css` |
 
 ## 3. Project structure
 
-```
+```text
 my-react-app/
-├── index.html                  # The single HTML page Vite loads
-├── package.json                # Project info and scripts
-├── vite.config.js              # Vite settings
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.js
+├── README.md
+├── public/
+│   ├── favicon.svg
+│   └── photo.svg
 └── src/
-    ├── main.jsx                # Entry point: puts <App /> into index.html
-    ├── App.jsx                 # Main page: combines all components
-    ├── index.css               # Global styles, colors and resets
-    ├── App.css                 # Styles for each section of the page
-    ├── Header.jsx              # Top navigation bar
+    ├── main.jsx
+    ├── App.jsx
+    ├── index.css
+    ├── data/
+    │   └── products.jsx
     └── components/
-        ├── Hero.jsx            # Big welcome section
-        ├── Contact.jsx         # Contact form with state
-        ├── SectionHeading.jsx  # Reusable heading (shows how props work)
-        └── Footer.jsx          # Bottom footer
+        └── others/
+            ├── LegacyLayout.jsx
+            ├── Header.jsx
+            ├── Footer.jsx
+            ├── ScrollToHash.jsx
+            ├── Hero.jsx
+            ├── About.jsx
+            ├── Features.jsx
+            ├── Product.jsx
+            ├── Contact.jsx
+            ├── DetailPage.jsx
+            ├── Popup.jsx
+            ├── SelectedProduct.jsx
+            ├── Register.jsx
+            ├── Profile.jsx
+            ├── State.jsx
+            ├── Rendering.jsx
+            ├── UseEffect.jsx
+            ├── SectionHeading.jsx
+            ├── legacy.css
+            ├── Product.css
+            ├── Profile.css
+            ├── Register.css
+            ├── Rendering.css
+            └── State.css
 ```
 
----
+All pages for this branch live inside `src/components/others/`.
 
-## 4. The page, section by section
+## 4. Routes
 
-| Component | What it shows | New concept |
+| URL | Page | Components |
 |---|---|---|
-| `Header` | Logo and navigation links | Reusable component |
-| `Hero` | Title, description and button | JSX and CSS classes |
-| `SectionHeading` | Small label + title + subtitle | Props |
-| `Contact` | Form with name, email, message | `useState`, events, forms |
-| `Footer` | Copyright and links | Dynamic year with JavaScript |
+| `/` | Home | `LegacyLayout` + `Hero`, `About`, `Features`, `Product`, `Contact` |
+| `/home` | Same Home page | Same components as `/` |
+| `/about` | About | `About` |
+| `/features` | Services | `Features` |
+| `/products` | Products | `Product` |
+| `/contact` | Contact | `Contact` |
+| `/detail-page/:index` | Product details | `DetailPage` |
+| `/pop` | Product popup demo | `Popup`, `SelectedProduct` |
+| `/state` | `useState` practice | `State` |
+| `/render` | Rendering practice | `Rendering` |
+| `/use-effect` | `useEffect` practice | `UseEffect` |
+| `/register` | Registration form | `Register` |
+| `/profile` | Profile page | `Profile` |
+| Any other URL | Page not found | Defined in `App.jsx` |
 
-`App.jsx` simply places these components in order:
+## 5. How the app works
 
-```jsx
-<Header />
-<main>
-  <Hero />
-  <Contact />
-</main>
-<Footer />
+```text
+main.jsx
+   └── renders <App />
+          └── BrowserRouter
+                 └── Routes
+                        ├── LegacyLayout
+                        │      ├── ScrollToHash
+                        │      ├── Header
+                        │      ├── current page
+                        │      └── Footer
+                        └── Page not found
 ```
 
----
+- `LegacyLayout` wraps every page with the header, footer and scroll helper.
+- `LegacyLayout` imports `legacy.css`, which contains all page styles scoped under `.legacy-app`.
+- `Header` links to every main page. There is no Dashboard link on this branch.
+- `App.jsx` contains routes only and does not import `App.css`.
 
-## 5. Try editing things
+## 6. File guide
 
-Good first exercises:
+### `src/main.jsx`
+Starts React and renders `<App />` inside `#root`. It also imports `index.css`.
 
-1. **Change text** — open `Hero.jsx` and edit the heading or description.
-2. **Change colors** — open `index.css` and change `--primary` to another color.
-3. **Add a new section** — create `src/components/About.jsx`, export a function, then import and use it in `App.jsx`.
-4. **Use props** — give `SectionHeading` a different `title` or `subtitle`.
-5. **Add a form field** — add a "Phone" input in `Contact.jsx` and a `phone: ''` key in the form state.
+### `src/App.jsx`
+Contains `BrowserRouter`, `Routes` and `Route`. Every page uses `LegacyLayout`. Unknown URLs show **Page not found** with a **Go Home** link.
 
----
+### `src/index.css`
+Global reset and base styles: font, background, box sizing and input styles.
 
-## 6. Useful commands
+### `src/data/products.jsx`
+Product list used by the Products page, Product details page and Popup page. Each product has a name, category, price, discount, rating, reviews, description and image.
 
-```bash
-npm run dev       # run the site locally (with auto-reload)
-npm run build     # create a production build in the dist/ folder
-npm run preview   # preview the production build
-npm run lint      # check code for common mistakes
-```
+### `src/components/others/LegacyLayout.jsx`
+Wraps all pages with `Header`, `Footer`, `ScrollToHash` and imports `legacy.css`.
 
----
+### `src/components/others/Header.jsx`
+Top navigation with links to Home, About, Services, Products, Popup, State, Render, UseEffect, Contact, Register and Profile.
 
-## 7. Notes
+### `src/components/others/Footer.jsx`
+Simple copyright footer.
 
-- This is a **single-page website**. All navigation links use `#home` and `#contact` to scroll to sections on the same page.
-- The contact form currently only shows a success message on screen. It does **not** send email yet. To make it real, connect it to a backend or a service like Formspree.
+### `src/components/others/ScrollToHash.jsx`
+Scrolls to the top when the page changes and scrolls to a section when the URL has a `#hash`.
+
+### Home sections
+
+| File | What it shows |
+|---|---|
+| `Hero.jsx` | Big title, buttons and shop highlights |
+| `About.jsx` | About text, photo and list |
+| `Features.jsx` | Service cards |
+| `Product.jsx` | Product grid from `products.jsx` with links to details |
+| `Contact.jsx` | Contact form with a success message |
+| `SectionHeading.jsx` | Reusable heading with eyebrow, title and subtitle |
+
+### Other pages
+
+| File | What it does |
+|---|---|
+| `DetailPage.jsx` | Product detail page for `/detail-page/:index` with quantity and cart actions |
+| `Popup.jsx` | Shows products as cards and opens the selected product popup |
+| `SelectedProduct.jsx` | Popup with product details, quantity and action buttons |
+| `Register.jsx` | Registration form with validation; sends user data to `/profile` |
+| `Profile.jsx` | Shows registered data passed from Register, or a "No User Data" message |
+| `State.jsx` | `useState` practice: counter, step, name, email, age and visibility |
+| `Rendering.jsx` | Lists, keys and conditional rendering examples |
+| `UseEffect.jsx` | `useEffect` practice: run on change, run once, cleanup and timer |
+
+### Styles
+
+- `legacy.css` holds all old page styles scoped under `.legacy-app` and is imported only by `LegacyLayout.jsx`.
+- `Product.css`, `Profile.css`, `Register.css`, `Rendering.css` and `State.css` keep the original page styles with selectors scoped under `.legacy-app`.
+
+## 7. Coding style
+
+- Functional components only.
+- Hooks used: `useState`, `useEffect`, `useLocation`, `useNavigate`, `useParams`.
+- Simple `if / else`, loops and helper functions are used where possible.
+- No comments in active code.
+- No inline SVG icons; emojis, text and image files are used instead.
+- No extra libraries beyond React and React Router.
+- Component and data files use `.jsx`.
+
+## 8. Testing checklist
+
+Run `npm run dev` and test:
+
+1. `/` opens the Home page with Header, hero, about, services, products, contact and footer.
+2. Header links to About, Services, Products, Contact, Register and Profile.
+3. Popup, State, Render and UseEffect pages open from the header.
+4. Product **View Details** opens `/detail-page/:index` and quantity buttons work.
+5. Contact form shows a success message after submitting.
+6. Register form validates fields and sends you to Profile.
+7. Profile opened directly shows "No User Data".
+8. UseEffect timer starts, resets and stops cleanly when leaving the page.
+9. An unknown URL shows the Page not found screen with **Go Home**.
+10. Resize the browser to mobile width — the layout stays usable.
