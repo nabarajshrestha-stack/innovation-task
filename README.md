@@ -66,18 +66,14 @@ my-react-app/
     │   ├── DashboardPage.jsx
     │   ├── StudentsPage.jsx
     │   ├── AddStudentPage.jsx
-    │   ├── EditStudentPage.jsx
-    │   └── SettingsPage.jsx
+    │   └── EditStudentPage.jsx
     │
     └── components/
         ├── layout/
-        │   ├── AppLayout.jsx
-        │   ├── Sidebar.jsx
-        │   └── Navbar.jsx
+        │   └── AppLayout.jsx
         │
         ├── dashboard/
-        │   ├── Dashboard.jsx
-        │   └── StatsCard.jsx
+        │   └── Dashboard.jsx
         │
         ├── students/
         │   ├── StudentList.jsx
@@ -134,7 +130,6 @@ my-react-app/
 | `/dashboard/students` | All Students | `StudentsPage.jsx` |
 | `/dashboard/students/add` | Add Student | `AddStudentPage.jsx` |
 | `/dashboard/students/:studentId/edit` | Edit Student | `EditStudentPage.jsx` |
-| `/dashboard/settings` | Settings | `SettingsPage.jsx` |
 | any other URL | Page not found | defined inside `App.jsx` |
 
 ---
@@ -148,7 +143,7 @@ main.jsx
                  └── <BrowserRouter>
                         └── <Routes>
                                ├── Home pages  → LegacyLayout
-                               └── Dashboard   → AppLayout → Page → Components
+                               └── Dashboard   → AppLayout (simple header) → Page → Components
 ```
 
 1. `StudentProvider` loads students from `localStorage`.
@@ -170,7 +165,7 @@ Only contains routes. It has no student data or handler functions.
 - Wraps the app in `StudentProvider`.
 - Uses `BrowserRouter`, `Routes`, `Route` and `Link`.
 - Legacy routes use `LegacyLayout` (old Header + Footer).
-- Dashboard routes use `AppLayout` (Sidebar + Navbar).
+- Dashboard routes use `AppLayout` (simple header and nav links).
 - Unknown routes show the "Page not found" message with a **Go to Home** link.
 
 ### `src/index.css`
@@ -179,10 +174,10 @@ Global reset and base styles: font, background color, box sizing, button/input f
 ### `src/App.css`
 Styles for the Student Management dashboard and the legacy layout wrapper:
 
-- Sidebar, Navbar, buttons
-- Stats cards, table, search and filter controls
-- Student form, modal, toast, settings cards
-- Scrollbar-free layout and responsive rules for tablet/mobile
+- Simple top header and navigation links
+- Table, search and filter controls
+- Student form, modal and toast
+- Responsive rules for tablet/mobile
 
 ---
 
@@ -242,49 +237,20 @@ Holds all shared state and actions:
 | `addStudent(formData)` | Adds a new student to the array and shows a success toast |
 | `updateStudent(oldStudentId, formData)` | Replaces the edited student and updates the filter if needed |
 | `deleteStudent(student)` | Asks for confirmation, removes the student, updates filter and toast |
-| `resetSamples()` | Asks for confirmation, then restores the 5 sample students |
-| `clearAll()` | Asks for confirmation, then deletes every student |
 
 ---
 
 ## 9. Layout components
 
 ### `src/components/layout/AppLayout.jsx`
-The dashboard frame:
+The simple dashboard frame:
 
-- Shows `Sidebar`, `Navbar` and the current page using `<Outlet />`.
-- Reads the URL with `useLocation` to choose the Navbar title and active sidebar item.
-- Changes pages with `useNavigate`.
+- Shows a plain top header with the title **Student Management System**.
+- Shows simple navigation links: Dashboard, All Students, Add Student, Home.
+- Shows the current page using `<Outlet />`.
 - Shows the `StudentDetails` modal when a student is selected.
 - Shows the toast message.
-- Holds `sidebarOpen` state for the mobile menu.
-
-### `src/components/layout/Sidebar.jsx`
-Dark navy side menu with links:
-
-| Link | Goes to |
-|---|---|
-| Dashboard | `/dashboard` |
-| All Students | `/dashboard/students` |
-| Add Student | `/dashboard/students/add` |
-| Settings | `/dashboard/settings` |
-| Home Page | `/home` |
-| Register | `/register` |
-
-Props: `activePage`, `isOpen`, `onNavigate`, `onClose`.
-Uses emoji icons (no SVG). On mobile it slides in and has an overlay.
-
-### `src/components/layout/Navbar.jsx`
-Top bar with:
-
-- Mobile menu button
-- Page title and small subtitle
-- "Welcome back, Admin" text
-- Profile button with 👤
-
-Props: `title`, `onMenuToggle`.
-
----
+- No sidebar, no profile button, no welcome message.
 
 ## 10. Page files
 
@@ -310,42 +276,18 @@ Shows `<StudentForm />` for a new student.
 - On submit: calls `updateStudent`, then goes to `/dashboard/students`.
 - Cancel goes back to `/dashboard/students`.
 
-### `src/pages/SettingsPage.jsx`
-Three cards:
-
-| Card | Button | Action |
-|---|---|---|
-| Storage Overview | View All Students | Opens `/dashboard/students` |
-| Sample Data | Reset to Sample Data | Restores 5 sample students |
-| Danger Zone | Clear All Students | Deletes all students (disabled when empty) |
-
----
-
 ## 11. Dashboard components
 
 ### `src/components/dashboard/Dashboard.jsx`
-The main dashboard content. Shows:
+The simple dashboard content. Shows:
 
-1. Heading and **+ Add Student** button.
-2. Three statistic cards.
-3. A `StudentForm` to add a student directly from the dashboard.
-4. `StudentList` with search, course filter and View/Edit/Delete buttons.
-
-Statistics:
-- **Total Students** = number of students
-- **Active Students** = students with both email and phone
-- **Total Courses** = number of different courses
+1. Heading **Students** with a short line of text.
+2. A `StudentForm` to add a student directly from the dashboard.
+3. `StudentList` with search, course filter and View/Edit/Delete buttons.
 
 Props: `students`, `searchQuery`, `courseFilter`, `onSearchChange`, `onCourseFilterChange`, `onAddStudent`, `onDashboardAdd`, `onViewStudent`, `onEditStudent`, `onDeleteStudent`.
 
 The form has a `formKey` state. After adding or cancelling, the key increases so the form becomes empty again.
-
-### `src/components/dashboard/StatsCard.jsx`
-Reusable card for one statistic.
-
-Props: `title`, `value`, `subtitle`, `tone` (`blue`, `green`, `purple`), `icon` (emoji).
-
----
 
 ## 12. Student components
 
@@ -453,29 +395,25 @@ Scrolls to top when the URL changes and scrolls to a section when the URL has `#
 | Area | Class names |
 |---|---|
 | Page shell | `.app-shell`, `.main-area`, `.content`, `.page-section` |
-| Sidebar | `.sidebar`, `.sidebar-open`, `.sidebar-brand`, `.nav-link`, `.sidebar-overlay` |
-| Navbar | `.navbar`, `.navbar-title`, `.menu-toggle`, `.profile-button` |
+| Simple header | `.simple-header`, `.simple-nav` |
 | Buttons | `.btn`, `.btn-primary`, `.btn-secondary`, `.btn-danger`, `.btn-ghost` |
-| Stats | `.stats-grid`, `.stats-card`, `.stats-icon`, `.stats-value` |
 | Table | `.student-list-panel`, `.student-toolbar`, `.student-table`, `.action-btn` |
 | Empty state | `.empty-state`, `.empty-icon` |
 | Form | `.form-panel`, `.form-grid`, `.form-field`, `.error-text`, `.has-error` |
 | Modal | `.modal-overlay`, `.modal`, `.detail-grid`, `.modal-footer` |
-| Settings | `.settings-grid`, `.settings-card`, `.danger-card` |
 | Toast | `.toast`, `.toast-icon` |
 
 Responsive breakpoints in `App.css`:
-- `1100px` — smaller stats
-- `992px` — sidebar becomes a slide-in mobile menu
-- `768px` — single column stats, stacked toolbar and form
+- `992px` — smaller header padding
+- `768px` — stacked toolbar and form
 - `576px` — smaller padding, full-width buttons, stacked modal footer
 
 ### Design colors
-- Sidebar: dark navy blue gradient
+- Simple header: dark navy blue
 - Main background: light gray (`#f1f5f9`)
-- Cards/content: white
+- Panels/content: white
 - Primary buttons: blue (`#2563eb`)
-- Success: green, Danger: red, Courses/Stats: purple
+- Success: green, Danger: red
 
 ---
 
@@ -489,11 +427,9 @@ Responsive breakpoints in `App.css`:
 | Delete student | `StudentList` Delete → `window.confirm` → `StudentProvider.deleteStudent` |
 | Search | `StudentList` `.filter()` |
 | Filter by course | `StudentList` `.filter()` |
-| Statistics update | `Dashboard` calculates from `students` every render |
 | Save data | `StudentProvider` `useEffect` → `localStorage` |
 | Load data | `loadStudents()` in `studentData.jsx` |
 | Success messages | `toast` state in `StudentProvider`, shown in `AppLayout` |
-| Mobile sidebar | `sidebarOpen` in `AppLayout`, CSS in `App.css` |
 | Old pages | Routes in `App.jsx` + `LegacyLayout` |
 
 ---
@@ -504,7 +440,7 @@ Responsive breakpoints in `App.css`:
 1. Create `src/pages/MyPage.jsx`.
 2. Import it in `App.jsx`.
 3. Add a `<Route path="my-page" element={<MyPage />} />` inside the `/dashboard` route.
-4. Add a link in `Sidebar.jsx` and handle its id in `AppLayout.jsx`.
+4. Add a link in `AppLayout.jsx`.
 
 ### Add a new student field
 1. Add the field to `EMPTY_FORM` and the JSX in `StudentForm.jsx`.
@@ -539,7 +475,7 @@ Run `npm run dev` and test:
 
 1. `/` opens the Home page.
 2. **Dashboard** in the Home nav (last link) opens `/dashboard`.
-3. Add a student from the dashboard form — stats and table update.
+3. Add a student from the dashboard form — the table updates.
 4. Submit an empty form — 7 validation errors appear.
 5. Try a duplicate Student ID — it is rejected.
 6. Search, filter by course, then clear.
@@ -547,6 +483,5 @@ Run `npm run dev` and test:
 8. Edit a student — changes appear in the list.
 9. Delete a student — confirm first, then it is removed.
 10. Refresh the page — data is still there.
-11. Settings: Reset to Sample Data, Clear All Students.
-12. Open Home, Register, Profile and other old pages from the sidebar or header.
-13. Resize the browser to mobile width — sidebar opens with the menu button.
+11. Open Home, Register, Profile and other old pages from the Home header.
+12. Resize the browser to mobile width — the simple header wraps cleanly.

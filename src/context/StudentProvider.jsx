@@ -1,9 +1,5 @@
 import { useEffect, useState } from 'react'
-import {
-  STORAGE_KEY,
-  SAMPLE_STUDENTS,
-  loadStudents,
-} from '../data/studentData.jsx'
+import { STORAGE_KEY, loadStudents } from '../data/studentData.jsx'
 import { StudentContext } from './StudentContext.jsx'
 
 export function StudentProvider({ children }) {
@@ -100,36 +96,6 @@ export function StudentProvider({ children }) {
     showToast(student.name + ' was deleted.')
   }
 
-  function resetSamples() {
-    const answer = window.confirm(
-      'Reset all student data back to the 5 sample students? Your current records will be replaced.',
-    )
-
-    if (!answer) {
-      return
-    }
-
-    setStudents(SAMPLE_STUDENTS)
-    setSearchQuery('')
-    setCourseFilter('All Courses')
-    showToast('Student data was reset to sample records.')
-  }
-
-  function clearAll() {
-    const answer = window.confirm(
-      'Delete all student records? This cannot be undone.',
-    )
-
-    if (!answer) {
-      return
-    }
-
-    setStudents([])
-    setSearchQuery('')
-    setCourseFilter('All Courses')
-    showToast('All student records were cleared.')
-  }
-
   const value = {
     students,
     searchQuery,
@@ -142,8 +108,6 @@ export function StudentProvider({ children }) {
     addStudent,
     updateStudent,
     deleteStudent,
-    resetSamples,
-    clearAll,
   }
 
   return (

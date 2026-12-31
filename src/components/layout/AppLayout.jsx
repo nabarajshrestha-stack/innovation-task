@@ -1,52 +1,10 @@
-import { useState } from 'react'
-import { Outlet, useLocation, useNavigate } from 'react-router-dom'
-import Sidebar from './Sidebar.jsx'
-import Navbar from './Navbar.jsx'
+import { Link, Outlet, useNavigate } from 'react-router-dom'
 import StudentDetails from '../students/StudentDetails.jsx'
 import { useStudents } from '../../context/StudentContext.jsx'
 
 export default function AppLayout() {
-  const [sidebarOpen, setSidebarOpen] = useState(false)
-  const location = useLocation()
   const navigate = useNavigate()
   const { selectedStudent, setSelectedStudent, toast } = useStudents()
-
-  let title = 'Dashboard'
-  let activePage = 'dashboard'
-
-  if (location.pathname === '/dashboard') {
-    title = 'Dashboard'
-    activePage = 'dashboard'
-  } else if (location.pathname === '/dashboard/students') {
-    title = 'All Students'
-    activePage = 'students'
-  } else if (location.pathname === '/dashboard/students/add') {
-    title = 'Add Student'
-    activePage = 'add'
-  } else if (location.pathname.indexOf('/dashboard/students/') === 0) {
-    title = 'Edit Student'
-    activePage = 'add'
-  } else if (location.pathname === '/dashboard/settings') {
-    title = 'Settings'
-    activePage = 'settings'
-  }
-
-  function handleNavigate(targetPage) {
-    if (targetPage === 'dashboard') {
-      navigate('/dashboard')
-    } else if (targetPage === 'students') {
-      navigate('/dashboard/students')
-    } else if (targetPage === 'add') {
-      navigate('/dashboard/students/add')
-    } else if (targetPage === 'settings') {
-      navigate('/dashboard/settings')
-    } else if (targetPage === 'home') {
-      navigate('/home')
-    } else if (targetPage === 'register') {
-      navigate('/register')
-    }
-    setSidebarOpen(false)
-  }
 
   function handleEditStudent(student) {
     setSelectedStudent(null)
@@ -55,23 +13,19 @@ export default function AppLayout() {
 
   return (
     <div className="app-shell">
-      <Sidebar
-        activePage={activePage}
-        isOpen={sidebarOpen}
-        onNavigate={handleNavigate}
-        onClose={() => setSidebarOpen(false)}
-      />
+      <header className="simple-header">
+        <h1>Student Management System</h1>
+        <nav className="simple-nav">
+          <Link to="/dashboard">Dashboard</Link>
+          <Link to="/dashboard/students">All Students</Link>
+          <Link to="/dashboard/students/add">Add Student</Link>
+          <Link to="/">Home</Link>
+        </nav>
+      </header>
 
-      <div className="main-area">
-        <Navbar
-          title={title}
-          onMenuToggle={() => setSidebarOpen(!sidebarOpen)}
-        />
-
-        <main className="content">
-          <Outlet />
-        </main>
-      </div>
+      <main className="content">
+        <Outlet />
+      </main>
 
       {selectedStudent && (
         <StudentDetails

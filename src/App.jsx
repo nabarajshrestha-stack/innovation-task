@@ -8,7 +8,6 @@ import DashboardPage from './pages/DashboardPage.jsx'
 import StudentsPage from './pages/StudentsPage.jsx'
 import AddStudentPage from './pages/AddStudentPage.jsx'
 import EditStudentPage from './pages/EditStudentPage.jsx'
-import SettingsPage from './pages/SettingsPage.jsx'
 
 import LegacyLayout from './components/legacy/LegacyLayout.jsx'
 import Hero from './components/legacy/Hero.jsx'
@@ -72,7 +71,6 @@ export default function App() {
             <Route path="students" element={<StudentsPage />} />
             <Route path="students/add" element={<AddStudentPage />} />
             <Route path="students/:studentId/edit" element={<EditStudentPage />} />
-            <Route path="settings" element={<SettingsPage />} />
           </Route>
 
           <Route
