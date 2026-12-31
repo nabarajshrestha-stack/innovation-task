@@ -93,7 +93,7 @@ main.jsx
 ```
 
 1. `StudentProvider` loads students from `localStorage`.
-2. If no saved data exists, it uses 5 sample students.
+2. If no saved data exists, the student list starts empty.
 3. Pages read and change data with the `useStudents()` hook.
 4. When students change, `useEffect` saves them to `localStorage`.
 5. Search, filters, the table and the toast update automatically.
@@ -127,8 +127,7 @@ Dashboard styles:
 | Export | Meaning |
 |---|---|
 | `STORAGE_KEY` | Key used in `localStorage`: `sms_students_v1` |
-| `SAMPLE_STUDENTS` | 5 sample students used when storage is empty |
-| `loadStudents()` | Reads saved students or returns the sample students |
+| `loadStudents()` | Reads saved students or returns an empty list |
 
 Each student looks like this:
 
@@ -258,7 +257,7 @@ It has **Edit Student** and **Close** buttons. It closes when clicking the overl
 ### Add a new student field
 1. Add the field to `EMPTY_FORM` and the JSX in `StudentForm.jsx`.
 2. Add validation in `validateForm` inside `StudentForm.jsx`.
-3. Add it to sample students and the details modal in `StudentDetails.jsx`.
+3. Add it to the details modal in `StudentDetails.jsx`.
 4. Add it to the search text in `StudentList.jsx` if needed.
 
 ### Add a new course
@@ -282,7 +281,7 @@ Open `src/components/student-management/data/studentData.jsx` and change `STORAG
 
 Run `npm run dev` and test:
 
-1. `/` opens the student dashboard with 5 sample students.
+1. `/` opens the student dashboard with an empty student list at first.
 2. Submit an empty form — 7 validation errors appear.
 3. Add a student — the table updates and a toast message appears.
 4. Try a duplicate Student ID or email — it is rejected.
